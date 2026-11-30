@@ -23,7 +23,8 @@ str(datos_exp)
 
 ## Limpieza de datos -----------------------------------------------------------
 
-sum(is.na(datos_exp$PESO_BRUTO_KG))    # Hay 431 NA en el peso bruto
+sum(is.na(datos_exp$PESO_BRUTO_KG))    # Hay 431 NA en el peso bruto.
+
 unique(datos_exp$COD_VIA_TRANSPORTE)   # Hay un 0 que no tiene correspondencia
                                        # en la tabla de códigos.
 
@@ -31,33 +32,30 @@ unique(datos_exp$COD_TIPO_CARGA)       # Hay una S que no tiene correspondencia
                                        # en la tabla de códigos además de espacios
                                        # vacíos mostrados como "".
 
+datos_exp |> 
+  count(COD_VIA_TRANSPORTE, sort = TRUE) |> 
+  mutate(porcentaje = round(n / sum(n) * 100, 2))  # Sólo usar 1, 7, 4 y 11.
+
+datos_exp |> 
+  count(COD_TIPO_CARGA, sort = TRUE) |> 
+  mutate(porcentaje = round(n / sum(n) * 100, 2))  # Sólo usar R y F.
+
+datos_exp |> 
+  count(COD_PAIS_DESTINO, sort = TRUE) |> 
+  mutate(porcentaje = round(n / sum(n) * 100, 2)) # Sólo usar el top 10 países.
+
+
 exp_limpio <-
   datos_exp |> 
-  select(MES, COD_VIA_TRANSPORTE, COD_PAIS_DESTINO, COD_TIPO_CARGA, PESO_BRUTO_KG) |> 
+  select(COD_VIA_TRANSPORTE, COD_PAIS_DESTINO, COD_TIPO_CARGA, PESO_BRUTO_KG) |> 
     rename_with(tolower) |>
     filter(!is.na(peso_bruto_kg) &
-           cod_via_transporte != 0 &
-           cod_tipo_carga != "S" &
-           cod_tipo_carga != "") |> 
-    mutate(mes_txt = case_when(
-             mes == 1 ~ "Enero",
-             mes == 2 ~ "Febrero",
-             mes == 3 ~ "Marzo",
-             mes == 4 ~ "Abril",
-             mes == 5 ~ "Mayo",
-             mes == 6 ~ "Junio",
-             mes == 7 ~ "Julio",
-             mes == 8 ~ "Agosto",
-             mes == 9 ~ "Septiembre",
-             mes == 10 ~ "Octubre"),
-           transporte = case_when(
+           cod_via_transporte %in% c(1, 7, 4, 11),
+           cod_tipo_carga %in% c("R", "F")) |> 
+    mutate(transporte = case_when(
              cod_via_transporte == 1  ~ "Marítima, fluvial y lacustre",
              cod_via_transporte == 4  ~ "Aéreo",
-             cod_via_transporte == 5  ~ "Postal",
              cod_via_transporte == 7  ~ "Terrestre",
-             cod_via_transporte == 8  ~ "Oleoductos, gasoductos",
-             cod_via_transporte == 9  ~ "Tendido eléctrico",
-             cod_via_transporte == 10 ~ "Otra",
              cod_via_transporte == 11 ~ "Courier"),
            pais_destino = case_when(
              cod_pais_destino == 225 ~ "EEUU",
@@ -73,9 +71,6 @@ exp_limpio <-
              TRUE ~ "Resto del mundo"),
            tipo_carga = case_when(
              cod_tipo_carga == "F" ~ "Frigorizados",
-             cod_tipo_carga == "G" ~ "Granel sólido",
-             cod_tipo_carga == "L" ~ "Granel líquido o gaseoso",
-             cod_tipo_carga == "O" ~ "Electricidad",
              cod_tipo_carga == "R" ~ "General"))
 
 
