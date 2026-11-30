@@ -1,0 +1,66 @@
+---
+title: "Cada año de educación se asocia a un ingreso 7 % mayor"
+subtitle: "Proyecto final · FPPE"
+author: "Renato Cortez & Constanza Pinilla"
+date: "2026-12-03"
+lang: es
+format: 
+  revealjs:
+    theme: default
+    css: udeconcepcion.css
+    slide-number: true
+    embed-resources: true
+    footer: "Proyecto final · FPPE 2026"
+    lang: es
+    include-in-header:
+      text: |
+        <style>
+          .justificado p {
+            text-align: justify;
+          }
+        </style>
+execute:
+  echo: false
+  warning: false
+  message: false
+editor: visual
+---
+
+```{r}
+#| label: setup
+
+library(dplyr)
+library(ggplot2)
+library(modelsummary)
+
+exp_limpio <- read.csv("data/processed/exportaciones_limpio.csv") 
+
+m1 <- lm(log(peso_bruto_kg) ~ transporte + pais_destino + tipo_carga, data = exp_limpio)
+
+```
+## La pregunta
+
+::: {.justificado}
+¿Cómo varía el peso bruto de las exportaciones chilenas según la vía de transporte y el país de destino, considerando el tipo de carga exportada, entre enero y octubre de 2026?
+
+
+::: {.incremental}
+
+**¿Por qué importa?**
+
+- Sirve a analistas de comercio exterior y gremios exportadores chilenos para optimizar rutas logísticas y costos de transporte hacia mercados clave. Esto impacta en la competitividad de las regiones productoras al planificar envíos internacionales de sus productos.
+:::
+:::
+
+## Datos
+
+## Método
+## Figura
+## Tabla
+## Conclusión
+
+When you click the **Render** button a presentation will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+1 + 1
+```
