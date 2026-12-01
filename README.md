@@ -10,7 +10,7 @@ octubre de 2026?
 
 ## Datos
 
-FUENTE:                Servicio Nacional de aduanas, Chile
+FUENTE:                Servicio Nacional de aduanas, Chile.
 
 Población:             Totalidad de los registros de exportación realizados desde 
                        Chile con información en peso bruto, vía de transporte, 
@@ -22,9 +22,9 @@ ARCHIVO:               salida_da_10_2026.csv
 
 ENLACE:                https://www.aduana.cl/aduana/site/docs/20241112/20241112153724/salida_da_10_2026.csv
 
-FECHA DE DESCARGA:     Noviembre 2026
+FECHA DE DESCARGA:     Noviembre 2026.
 
-UNIDAD DE OBSERVACIÓN: Cada registro individual de exportación por ítem arancelario 
+UNIDAD DE OBSERVACIÓN: Cada registro individual de exportación por ítem arancelario. 
 
 ## Cómo correrlo
 
