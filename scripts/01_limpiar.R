@@ -1,4 +1,3 @@
-
 ## Script 01 - Limpieza de la base de datos ------------------------------------
 
 # Renato Cortez y Constanza Pinilla
@@ -23,8 +22,6 @@ str(datos_exp)
 
 ## Limpieza de datos -----------------------------------------------------------
 
-sum(is.na(datos_exp$PESO_BRUTO_KG))    # Hay 431 NA en el peso bruto.
-
 unique(datos_exp$COD_VIA_TRANSPORTE)   # Hay un 0 que no tiene correspondencia
                                        # en la tabla de códigos.
 
@@ -32,13 +29,23 @@ unique(datos_exp$COD_TIPO_CARGA)       # Hay una S que no tiene correspondencia
                                        # en la tabla de códigos además de espacios
                                        # vacíos mostrados como "".
 
+sum(is.na(datos_exp$PESO_BRUTO_KG))    # Hay 431 NA en el peso bruto.
+
+
+datos_exp |> 
+  slice_max(PESO_BRUTO_KG, n = 50) |> 
+  select(COD_TIPO_CARGA, PESO_BRUTO_KG)   
+
+datos_exp |> 
+  count(COD_TIPO_CARGA, sort = TRUE) |>            
+  mutate(porcentaje = round(n / sum(n) * 100, 2))  
+                                                   
+# Los datos de mayor peso bruto están en la categoría G, pero se van a evitar por
+# ser solo 784 observaciones. Sólo usar R y F.                                                  
+
 datos_exp |> 
   count(COD_VIA_TRANSPORTE, sort = TRUE) |> 
   mutate(porcentaje = round(n / sum(n) * 100, 2))  # Sólo usar 1, 7, 4 y 11.
-
-datos_exp |> 
-  count(COD_TIPO_CARGA, sort = TRUE) |> 
-  mutate(porcentaje = round(n / sum(n) * 100, 2))  # Sólo usar R y F.
 
 datos_exp |> 
   count(COD_PAIS_DESTINO, sort = TRUE) |> 
@@ -77,8 +84,9 @@ exp_limpio <-
 # Se excluyeron los registros correspondientes a las categorías "S" y "" de la variable 
 # COD_TIPO_CARGA y un "0" de la variable COD_VIA_TRANSPORTE debido a que no fue 
 # posible identificar su correspondencia en la tabla de codificación utilizada.
-# También se excluyeron los 431 valores perdidos de la variable PESO_BRUTO_KG y 
-# se eligieron los 10 países a los que más se les exporta.
+# También se excluyeron los 431 valores perdidos de la variable PESO_BRUTO_KG.
+# En general, no se utilizaron categorías que representaran menos de 5000 observaciones,
+# que representan un porcentaje muy bajo de la base de datos total.
 # Con estas decisiones se busca trabajar con categorías de carga identificables 
 # y comparables para el análisis descriptivo y la estimación del modelo de regresión.
 

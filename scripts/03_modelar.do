@@ -1,5 +1,6 @@
+
 pwd
-cd "C:\Users\rato2\OneDrive\Documentos\Programación\proyecto_final"
+cd ".." 
 
 use "data/processed/exportaciones_limpio.dta", clear
 
