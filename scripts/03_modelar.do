@@ -20,7 +20,7 @@ cap mkdir "output"
 cap mkdir "output/tablas"
 
 esttab m1 using "output/tablas/tabla_m1.tex", replace ///
-    booktabs ///
+    booktabs wide ///
     b(3) se(3) r2 ar2 ///
     nobaselevels ///
     label ///
@@ -33,7 +33,7 @@ esttab m1 using "output/tablas/tabla_m1.tex", replace ///
     title("Determinantes del peso bruto de las exportaciones (ln kg)") ///
     nonumbers mtitles("MCO") ///
     nonotes ///
-    addnotes("Errores estándar entre paréntesis. * p<0.05, ** p<0.01, *** p<0.001.")
-
+    addnotes("Errores estándar entre paréntesis. * p<0.05, ** p<0.01, *** p<0.001.") ///
+	substitute(\begin{table}[htbp] \begin{table}[H]\footnotesize)
 
 
