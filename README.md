@@ -31,5 +31,8 @@ proyecto_final/
 │    ├── figuras/
 │    └── tablas/
 ├── informe.tex
+├── proyecto_final.Rproj
 ├── presentacion.qmd 
 └── README.md
+
+
