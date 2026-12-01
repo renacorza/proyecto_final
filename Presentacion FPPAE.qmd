@@ -1,6 +1,6 @@
 ---
 title: "Cada año de educación se asocia a un ingreso 7 % mayor"
-subtitle: "Proyecto final · FPPE"
+subtitle: "Proyecto final · FPPAE"
 author: "Renato Cortez & Constanza Pinilla"
 date: "2026-12-03"
 lang: es
@@ -10,7 +10,7 @@ format:
     css: udeconcepcion.css
     slide-number: true
     embed-resources: true
-    footer: "Proyecto final · FPPE 2026"
+    footer: "Proyecto final · FPPAE 2026"
     lang: es
     include-in-header:
       text: |
@@ -59,8 +59,4 @@ m1 <- lm(log(peso_bruto_kg) ~ transporte + pais_destino + tipo_carga, data = exp
 ## Tabla
 ## Conclusión
 
-When you click the **Render** button a presentation will be generated that includes both content and the output of embedded code. You can embed code like this:
 
-```{r}
-1 + 1
-```
