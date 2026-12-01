@@ -1163,9 +1163,29 @@ Renato Cortez &amp; Constanza Pinilla
 </section>
 <section id="datos" class="slide level2">
 <h2>Datos</h2>
+<div style="text-align: justify; overflow-wrap: anywhere;">
+<ul>
+<li class="fragment"><strong>FUENTE:</strong> Servicio Nacional de aduanas, Chile.</li>
+<li class="fragment"><strong>Población:</strong> Totalidad de los registros de exportación realizados desde Chile con información en peso bruto, vía de transporte, país de destino y tipo de carga.</li>
+<li class="fragment"><strong>Período:</strong> De enero a octubre de 2026.</li>
+<li class="fragment"><strong>ARCHIVO:</strong> salida_da_10_2026.csv</li>
+<li class="fragment"><strong>ENLACE:</strong> https://www.aduana.cl/aduana/site/docs/20241112/20241112153724/salida_da_10_2026.csv</li>
+<li class="fragment"><strong>FECHA DE DESCARGA:</strong> Noviembre 2026.</li>
+<li class="fragment"><strong>UNIDAD DE OBSERVACIÓN:</strong> Cada registro individual de exportación por ítem arancelario.</li>
+</ul>
+</div>
 </section>
 <section id="método" class="slide level2">
 <h2>Método</h2>
+<div style="display: flex; justify-content: center; align-items: center; height: 70vh; font-size: 0.75em;">
+<p><span id="eq-modelo"><span class="math display">\[
+\ln(\text{peso_bruto_kg}_i) = \beta_0 +
+\beta_1 \text{transporte}_i +
+\beta_2 \text{pais_destino}_i +
+\beta_3 \text{tipo_carga}_i +
+\varepsilon_i
+\tag{1}\]</span></span></p>
+</div>
 </section>
 <section id="figura" class="slide level2">
 <h2>Figura</h2>

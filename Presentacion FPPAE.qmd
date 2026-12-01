@@ -54,8 +54,29 @@ m1 <- lm(log(peso_bruto_kg) ~ transporte + pais_destino + tipo_carga, data = exp
 
 ## Datos
 
-## Método
+::: {.incremental style="text-align: justify; overflow-wrap: anywhere;"}
+- **FUENTE:** Servicio Nacional de aduanas, Chile.
+- **Población:** Totalidad de los registros de exportación realizados desde Chile con información en peso bruto, vía de transporte, país de destino y tipo de carga.
+- **Período:** De enero a octubre de 2026.
+- **ARCHIVO:** salida_da_10_2026.csv
+- **ENLACE:**                https://www.aduana.cl/aduana/site/docs/20241112/20241112153724/salida_da_10_2026.csv
+- **FECHA DE DESCARGA:** Noviembre 2026.
+- **UNIDAD DE OBSERVACIÓN:** Cada registro individual de exportación por ítem arancelario. 
+:::
 ## Figura
+
+
+## Método
+::: {style="display: flex; justify-content: center; align-items: center; height: 70vh; font-size: 0.75em;"}
+$$
+\ln(\text{peso_bruto_kg}_i) = \beta_0 + 
+\beta_1 \text{transporte}_i + 
+\beta_2 \text{pais_destino}_i +
+\beta_3 \text{tipo_carga}_i + 
+\varepsilon_i
+$$ {#eq-modelo}
+::: 
+
 ## Tabla
 ## Conclusión
 
