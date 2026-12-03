@@ -27,7 +27,8 @@ UNIDAD DE OBSERVACIÓN: Cada registro individual de exportación por ítem aranc
 ## Cómo correrlo
 
 Abrir `proyecto_final.Rproj`, ejecutar `scripts/01_limpiar.R`, 
-luego `scripts/02_describir.R` y por último `scripts/03_modelar.do` en STATA.
+luego `scripts/02_describir.R` y por último, desde la carpeta scripts, abrir
+`scripts/03_modelar.do`.
 
 Elegimos usar R para limpiar la base de datos porque lo consideramos más intuitivo
 y tenemos más práctica, también para la creación de figuras por su nivel de 
