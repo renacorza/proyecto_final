@@ -125,9 +125,9 @@ Estimado por mínimos cuadrados ordinarios:
 ::: {style="display: flex; justify-content: center; align-items: center; font-size: 0.75em;"}
 $$
 \ln(\text{peso_bruto_kg}_i) = \beta_0 + 
-\beta_1, \text{transporte}_i + 
-\beta_2, \text{pais_destino}_i +
-\beta_3, \text{tipo_carga}_i + 
+\beta_1 \text{transporte}_i + 
+\beta_2 \text{pais_destino}_i +
+\beta_3 \text{tipo_carga}_i + 
 \varepsilon_i\\
 $$
 :::
