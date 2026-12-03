@@ -38,15 +38,12 @@ library(tinytable)
 datos_exp <- read.csv2("data/raw/salida_da_10_2026.csv")
 
 exp_limpio <- read.csv("data/processed/exportaciones_limpio.csv") 
-
-reg <- exp_limpio |> 
-  mutate(general = factor(tipo_carga))
-
-m1 <- lm(log(peso_bruto_kg) ~ transporte + pais_destino + general, data = reg)
+ 
+m1 <- exp_limpio |>
+  lm(log(peso_bruto_kg) ~ transporte + pais_destino + tipo_carga, data = _)
 
 coef_etiquetas <- c(
   "tipo_cargaGeneral"                      = "General",
-  "generalGeneral"                         = "General",
   "pais_destinoBolivia"                    = "Bolivia",
   "pais_destinoBrasil"                     = "Brasil",
   "pais_destinoChina"                      = "China",

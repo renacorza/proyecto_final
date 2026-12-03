@@ -39,7 +39,7 @@ g_general <- ggplot(exp_orden, aes(x = pais_destino, y = peso_bruto_kg, color = 
     title = "China lidera con los frigorizados y Argentina con la carga general",
     x = NULL,
     y = "Peso bruto (kg, escala log10)",
-    color = "Tipo de carga",
+    color = "Vía de transporte",
     caption = "Fuente: Servicio Nacional de Aduanas"
   ) +
   theme_minimal(base_size = 11) +
