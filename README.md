@@ -1,7 +1,5 @@
 Proyecto final Fundamentos de programación
 
-Renato Cortez Zapata y Constanza Pinilla Concha
-
 ## Pregunta
 
 ¿Cómo varía el peso bruto de las exportaciones chilenas según la vía de transporte
@@ -12,11 +10,11 @@ octubre de 2026?
 
 FUENTE:                Servicio Nacional de aduanas, Chile.
 
-Población:             Totalidad de los registros de exportación realizados desde 
+POBLACIÓN:             Totalidad de los registros de exportación realizados desde 
                        Chile con información en peso bruto, vía de transporte, 
                        país de destino y tipo de carga.
 
-Período:               De enero a octubre de 2026.
+PERÍODO:               De enero a octubre de 2026.
 
 ARCHIVO:               salida_da_10_2026.csv
 
@@ -28,11 +26,12 @@ UNIDAD DE OBSERVACIÓN: Cada registro individual de exportación por ítem aranc
 
 ## Cómo correrlo
 
-Abrir `proyecto_final.Rproj` ejecutar `scripts/01_limpiar.R`, 
-luego `scripts/02_describir.R` y por último `scripts/03_modelar.do`.
+Abrir `proyecto_final.Rproj`, ejecutar `scripts/01_limpiar.R`, 
+luego `scripts/02_describir.R` y por último `scripts/03_modelar.do` en STATA.
 
 ## Estructura del proyecto
 
+```
 proyecto_final/
 ├── data/
 │    ├── raw/ 
@@ -49,13 +48,19 @@ proyecto_final/
 ├── proyecto_final.Rproj
 ├── presentacion.qmd 
 └── README.md
-
+```
 # Autores
 
 Renato Cortez & Constanza Pinilla — Diciembre 2026
 
 ## Declaración de autoría y uso de IA
 - Herramienta utilizada: Gemini Plus y Chat GPT
-- Para qué la usé:
-- Qué hice yo: 
+- Para qué la usamos:
+Ordenar el código para mejor comprensión
+Consultas sobre el código de STATA
+Embellecer el informe en Latex
+Ayuda para hacer el css
+Asesoría en la creación de tabla en Quarto
+- Qué hicmos: Probamos las sugerencias entendiendo lo que nos daba, sin depender
+exclusivamente de las respuestas de la IA. 
 - Verificación: Confirmo que entiendo y puedo explicar todo lo que entrego.

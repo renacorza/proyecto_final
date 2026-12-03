@@ -1,7 +1,7 @@
 ## Script 02- Estadísticas descriptivas y gráficos -----------------------------
 
 # Renato Cortez y Constanza Pinilla
-# 26-11-2026
+# 03-12-2026
 
 ## Carga de paquetes -----------------------------------------------------------
 
@@ -44,12 +44,13 @@ g_general <- ggplot(exp_orden, aes(x = pais_destino, y = peso_bruto_kg, color = 
   ) +
   theme_minimal(base_size = 11) +
   theme(legend.position = "bottom",
+        plot.title = element_text(face = "bold", size = 13),
         strip.background = element_rect(fill = "grey92", color = "grey70", linewidth = 0.5),
         strip.text = element_text(face = "bold", size = 11, color = "grey15", margin = margin(t = 5, b = 5)),
         panel.border = element_rect(color = "grey70", fill = NA, linewidth = 0.5),
         panel.spacing = unit(1.2, "lines")) ; g_general
 
-# Incorpora todas las variables de estudio
+ # Incorpora todas las variables de estudio
 
 ## Gráficos de peso bruto por variable -----------------------------------------
 
@@ -112,6 +113,13 @@ ggsave("output/figuras/via_transporte.pdf", g1, width = 11, height = 6)
 ggsave("output/figuras/tipo_carga.pdf", g2, width = 11, height = 6)
 ggsave("output/figuras/países.pdf", g3, width = 11, height = 6)
 ggsave("output/figuras/transporte_carga_país.pdf", g_combinado, width = 11, height = 6)
+
+
+ggsave("output/figuras/peso_general.png", g_general, width = 11, height = 6, dpi = 300)
+ggsave("output/figuras/via_transporte.png", g1, width = 11, height = 6, dpi = 300)
+ggsave("output/figuras/tipo_carga.png", g2, width = 11, height = 6, dpi = 300)
+ggsave("output/figuras/países.png", g3, width = 11, height = 6, dpi = 300)
+ggsave("output/figuras/transporte_carga_país.png", g_combinado, width = 11, height = 6, dpi = 300)
 
 
 

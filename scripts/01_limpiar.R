@@ -1,7 +1,7 @@
 ## Script 01 - Limpieza de la base de datos ------------------------------------
 
 # Renato Cortez y Constanza Pinilla
-# 26-11-2026
+# 03-12-2026
 
 ## Carga de paquetes -----------------------------------------------------------
 

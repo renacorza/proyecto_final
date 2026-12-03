@@ -1,10 +1,10 @@
 ---
-title: "Cada año de educación se asocia a un ingreso 7 % mayor"
+title: "Lejos y refrigerado: la fórmula de los envíos de mayor peso"
 subtitle: "Proyecto final · FPPAE"
 author: "Renato Cortez & Constanza Pinilla"
-date: "2026-12-03"
+date: "03-12-2026"
 lang: es
-format: 
+format:
   revealjs:
     theme: default
     css: udeconcepcion.css
@@ -15,7 +15,7 @@ format:
     include-in-header:
       text: |
         <style>
-          .justificado p {
+          .justificado p, justificado li {
             text-align: justify;
           }
         </style>
@@ -28,56 +28,196 @@ editor: visual
 
 ```{r}
 #| label: setup
-
+#| 
+library(tidyverse)
 library(dplyr)
 library(ggplot2)
 library(modelsummary)
+library(tinytable)
+
+datos_exp <- read.csv2("data/raw/salida_da_10_2026.csv")
 
 exp_limpio <- read.csv("data/processed/exportaciones_limpio.csv") 
 
-m1 <- lm(log(peso_bruto_kg) ~ transporte + pais_destino + tipo_carga, data = exp_limpio)
+reg <- exp_limpio |> 
+  mutate(general = factor(tipo_carga))
+
+m1 <- lm(log(peso_bruto_kg) ~ transporte + pais_destino + general, data = reg)
+
+coef_etiquetas <- c(
+  "tipo_cargaGeneral"                      = "General",
+  "generalGeneral"                         = "General",
+  "pais_destinoBolivia"                    = "Bolivia",
+  "pais_destinoBrasil"                     = "Brasil",
+  "pais_destinoChina"                      = "China",
+  "pais_destinoColombia"                   = "Colombia",
+  "pais_destinoEEUU"                       = "EEUU",
+  "pais_destinoEcuador"                    = "Ecuador",
+  "pais_destinoJapón"                      = "Japón",
+  "pais_destinoMéxico"                     = "México",
+  "pais_destinoPerú"                       = "Perú",
+  "pais_destinoResto del mundo"            = "Resto del mundo",
+  "transporteCourier"                      = "Courier",
+  "transporteMarítima, fluvial y lacustre" = "Marítima, fluvial y lacustre",
+  "transporteTerrestre"                    = "Terrestre",
+  "(Intercept)"                            = "Constante"
+)
+
+grupos <- tibble(
+  term = c(
+    "Tipo de carga (Base: Frigorizados)",
+    "País de destino (Base: Argentina)",
+    "Vía de transporte (Base: Aéreo)"
+  ),
+  Est. = c("", "", ""),
+  EE   = c("", "", "")
+)
+attr(grupos, "position") <- c(1, 3, 14)
+
+estadisticos <- list(
+  list("raw" = "nobs", "clean" = "Observaciones", "fmt" = \(x) format(round(x), big.mark = ",")),
+  list("raw" = "r.squared", "clean" = "R-cuadrado", "fmt" = 3),
+  list("raw" = "adj.r.squared", "clean" = "R-cuadrado ajustado", "fmt" = 3),
+  list("raw" = "F", "clean" = "Estadístico F", "fmt" = 2)
+)
 
 ```
+
 ## La pregunta
 
-::: {.justificado}
-¿Cómo varía el peso bruto de las exportaciones chilenas según la vía de transporte y el país de destino, considerando el tipo de carga exportada, entre enero y octubre de 2026?
+:::: {.justificado}
 
+¿Cómo varía el peso bruto de las exportaciones chilenas según la vía de transporte y el país de destino, considerando el tipo de carga exportada, entre enero y octubre de 2026?
 
 ::: {.incremental}
 
 **¿Por qué importa?**
 
 - Sirve a analistas de comercio exterior y gremios exportadores chilenos para optimizar rutas logísticas y costos de transporte hacia mercados clave. Esto impacta en la competitividad de las regiones productoras al planificar envíos internacionales de sus productos.
+
 :::
-:::
+
+::::
 
 ## Datos
 
-::: {.incremental style="text-align: justify; overflow-wrap: anywhere;"}
-- **FUENTE:** Servicio Nacional de aduanas, Chile.
-- **Población:** Totalidad de los registros de exportación realizados desde Chile con información en peso bruto, vía de transporte, país de destino y tipo de carga.
-- **Período:** De enero a octubre de 2026.
-- **ARCHIVO:** salida_da_10_2026.csv
-- **ENLACE:**                https://www.aduana.cl/aduana/site/docs/20241112/20241112153724/salida_da_10_2026.csv
-- **FECHA DE DESCARGA:** Noviembre 2026.
-- **UNIDAD DE OBSERVACIÓN:** Cada registro individual de exportación por ítem arancelario. 
+:::: {.justificado}
+
+::: {.incremental}
+
+- **Fuente:** Servicio Nacional de aduanas, Chile.
+
+- Se trabajó con la totalidad de los registros de exportación realizados desde Chile entre enero y octubre de 2026 (`r nrow(exp_limpio)`).
+
+- **Variables**: Peso bruto (Kg), vía de transporte, tipo de carga y país de destino.
+
+- Contando categorías poco representativas, variables sin código y valores perdidos, se excluyeron `r nrow(datos_exp) - nrow(exp_limpio)` observaciones.
+
 :::
+
+::::
+
 ## Figura
 
+![](output/figuras/transporte_carga_país.png){fig-align="center" width="85%"}
+
+::: {.notes}
+
+Comparación del peso bruto por envío según transporte, tipo de carga y país de destino, ordenados por la mediana de menor a mayor.
+
+Se puede ver que los envíos marítimos, frigorizados, y con destino a Asia son los de mayor peso bruto.
+
+:::
 
 ## Método
-::: {style="display: flex; justify-content: center; align-items: center; height: 70vh; font-size: 0.75em;"}
+
+::: {.justificado}
+
+Estimado por mínimos cuadrados ordinarios:
+
+:::
+
+::: {style="display: flex; justify-content: center; align-items: center; font-size: 0.75em;"}
+
 $$
 \ln(\text{peso_bruto_kg}_i) = \beta_0 + 
-\beta_1 \text{transporte}_i + 
-\beta_2 \text{pais_destino}_i +
-\beta_3 \text{tipo_carga}_i + 
-\varepsilon_i
-$$ {#eq-modelo}
-::: 
+\beta_1, \text{transporte}_i + 
+\beta_2, \text{pais_destino}_i +
+\beta_3, \text{tipo_carga}_i + 
+\varepsilon_i\\
+$$
+
+:::
+
+:::: {.justificado}
+
+::: {.incremental}
+
+- La transformación logarítmica permite reducir la influencia de los valores extremos, disminuir la asimetría de los datos y facilitar la interpretación de las diferencias entre categorías en términos porcentuales.
+
+:::
+
+::::
 
 ## Tabla
+
+::::: {.columns}
+
+:::: {.column width = "50%"}
+
+```{r}
+modelsummary(
+  list("MCO" = m1),
+  shape     = term ~ model + statistic,
+  statistic = "({std.error})",
+  stars     = c("*" = 0.05, "**" = 0.01, "***" = 0.001),
+  fmt       = 3,
+  coef_map  = coef_etiquetas,
+  gof_map   = estadisticos,
+  add_rows  = grupos,
+  notes     = "Errores estándar entre paréntesis."
+) |> 
+  setNames(c("", "Est.", "EE")) |> 
+  style_tt(i = c(1, 3, 14), bold = TRUE) |> 
+  style_tt(fontsize = 0.46)
+```
+
+::::
+
+:::: {.column width = "50%"}
+
+::: {.incremental}
+
+- Interpretación en porcentajes: $$(e^\beta - 1)*100$$
+- Interpretación relativa: $$e^\beta$$
+- Vía marítima: $$\beta=4{,}942\\(e^\beta - 1)*100=13.905\%\\e^\beta=140$$
+
+::: 
+
+::::
+
+:::::
+
 ## Conclusión
 
+:::: {.justificado}
 
+::: {.incremental}
+
+- El peso bruto varía significativamente según el modo y destino.
+
+- No reflejan tendencias anuales completas ni implican relaciones de causalidad.
+
+- Es necesario incorporar variables adicionales como el tipo de producto, la distancia geográfica y los costos de flete.
+
+:::
+
+::::
+
+## {.center .middle}
+
+::: {style="text-align: center; font-size: 2.5em; font-weight: bold;"}
+
+Gracias por su atención
+
+:::
