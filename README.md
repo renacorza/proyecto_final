@@ -29,6 +29,11 @@ UNIDAD DE OBSERVACIÓN: Cada registro individual de exportación por ítem aranc
 Abrir `proyecto_final.Rproj`, ejecutar `scripts/01_limpiar.R`, 
 luego `scripts/02_describir.R` y por último `scripts/03_modelar.do` en STATA.
 
+Elegimos usar R para limpiar la base de datos porque lo consideramos más intuitivo
+y tenemos más práctica, también para la creación de figuras por su nivel de 
+personalización. Usamos STATA para la modelación y la creación de la tabla, ya que
+el software está especializado en el análisis de datos.
+
 ## Estructura del proyecto
 
 ```

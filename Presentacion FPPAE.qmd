@@ -23,7 +23,7 @@ execute:
   echo: false
   warning: false
   message: false
-editor: visual
+editor: source
 ---
 
 ```{r}
@@ -85,26 +85,20 @@ estadisticos <- list(
 
 ## La pregunta
 
-:::: {.justificado}
-
+:::: justificado
 ¿Cómo varía el peso bruto de las exportaciones chilenas según la vía de transporte y el país de destino, considerando el tipo de carga exportada, entre enero y octubre de 2026?
 
-::: {.incremental}
-
+::: incremental
 **¿Por qué importa?**
 
 - Sirve a analistas de comercio exterior y gremios exportadores chilenos para optimizar rutas logísticas y costos de transporte hacia mercados clave. Esto impacta en la competitividad de las regiones productoras al planificar envíos internacionales de sus productos.
-
 :::
-
 ::::
 
 ## Datos
 
-:::: {.justificado}
-
-::: {.incremental}
-
+:::: justificado
+::: incremental
 - **Fuente:** Servicio Nacional de aduanas, Chile.
 
 - Se trabajó con la totalidad de los registros de exportación realizados desde Chile entre enero y octubre de 2026 (`r nrow(exp_limpio)`).
@@ -112,33 +106,26 @@ estadisticos <- list(
 - **Variables**: Peso bruto (Kg), vía de transporte, tipo de carga y país de destino.
 
 - Contando categorías poco representativas, variables sin código y valores perdidos, se excluyeron `r nrow(datos_exp) - nrow(exp_limpio)` observaciones.
-
 :::
-
 ::::
 
 ## Figura
 
 ![](output/figuras/transporte_carga_país.png){fig-align="center" width="85%"}
 
-::: {.notes}
-
+::: notes
 Comparación del peso bruto por envío según transporte, tipo de carga y país de destino, ordenados por la mediana de menor a mayor.
 
 Se puede ver que los envíos marítimos, frigorizados, y con destino a Asia son los de mayor peso bruto.
-
 :::
 
 ## Método
 
-::: {.justificado}
-
+::: justificado
 Estimado por mínimos cuadrados ordinarios:
-
 :::
 
 ::: {style="display: flex; justify-content: center; align-items: center; font-size: 0.75em;"}
-
 $$
 \ln(\text{peso_bruto_kg}_i) = \beta_0 + 
 \beta_1, \text{transporte}_i + 
@@ -146,24 +133,18 @@ $$
 \beta_3, \text{tipo_carga}_i + 
 \varepsilon_i\\
 $$
-
 :::
 
-:::: {.justificado}
-
-::: {.incremental}
-
+:::: justificado
+::: incremental
 - La transformación logarítmica permite reducir la influencia de los valores extremos, disminuir la asimetría de los datos y facilitar la interpretación de las diferencias entre categorías en términos porcentuales.
-
 :::
-
 ::::
 
 ## Tabla
 
-::::: {.columns}
-
-:::: {.column width = "50%"}
+:::: columns
+::: {.column width = "50%"}
 
 ```{r}
 modelsummary(
@@ -181,43 +162,33 @@ modelsummary(
   style_tt(i = c(1, 3, 14), bold = TRUE) |> 
   style_tt(fontsize = 0.46)
 ```
+:::
+::: {.column width = "50%"}
 
-::::
-
-:::: {.column width = "50%"}
-
-::: {.incremental}
-
+::: incremental
 - Interpretación en porcentajes: $$(e^\beta - 1)*100$$
 - Interpretación relativa: $$e^\beta$$
 - Vía marítima: $$\beta=4{,}942\\(e^\beta - 1)*100=13.905\%\\e^\beta=140$$
-
-::: 
-
-::::
-
-:::::
-
-## Conclusión
-
-:::: {.justificado}
-
-::: {.incremental}
-
-- El peso bruto varía significativamente según el modo y destino.
-
-- No reflejan tendencias anuales completas ni implican relaciones de causalidad.
-
-- Es necesario incorporar variables adicionales como el tipo de producto, la distancia geográfica y los costos de flete.
+:::
 
 :::
 
 ::::
 
-## {.center .middle}
+## Conclusión
+
+:::: justificado
+::: incremental
+- El peso bruto varía significativamente según el modo y destino.
+
+- No reflejan tendencias anuales completas ni implican relaciones de causalidad.
+
+- Es necesario incorporar variables adicionales como el tipo de producto, la distancia geográfica y los costos de flete.
+:::
+::::
+
+##  {.center .middle}
 
 ::: {style="text-align: center; font-size: 2.5em; font-weight: bold;"}
-
 Gracias por su atención
-
 :::
